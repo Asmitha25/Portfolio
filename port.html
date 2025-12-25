@@ -1,0 +1,122 @@
+import { useState } from "react";
+
+export default function Portfolio() {
+  const [activeSection, setActiveSection] = useState("about");
+
+  const sections = {
+    about: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">About Me</h2>
+        <p className="text-base leading-relaxed">
+          I am <span className="font-semibold">Asmitha Cheekati</span>, a passionate Computer Science Engineering student
+          specializing in Data Analytics, AI, and Full Stack Development. I enjoy solving real-world
+          problems using technology, data, and innovation. I have hands-on experience through internships
+          and projects in Python, Django, MySQL, AI model development, and web technologies.
+        </p>
+      </div>
+    ),
+    skills: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">Skills</h2>
+        <ul className="grid grid-cols-2 gap-4 text-base">
+          <li className="p-3 rounded-2xl shadow">Python</li>
+          <li className="p-3 rounded-2xl shadow">Java</li>
+          <li className="p-3 rounded-2xl shadow">SQL / MySQL</li>
+          <li className="p-3 rounded-2xl shadow">Power BI</li>
+          <li className="p-3 rounded-2xl shadow">HTML / CSS / JavaScript</li>
+          <li className="p-3 rounded-2xl shadow">React</li>
+          <li className="p-3 rounded-2xl shadow">Django</li>
+          <li className="p-3 rounded-2xl shadow">Git & Linux</li>
+        </ul>
+      </div>
+    ),
+    experience: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">Experience</h2>
+        <div className="space-y-6">
+          <div className="rounded-2xl p-4 shadow">
+            <h3 className="text-xl font-semibold">Python Full Stack Intern – Think Champ</h3>
+            <p className="text-sm">Feb 2024 – Mar 2024</p>
+            <ul className="list-disc ml-6 mt-2 space-y-1 text-base">
+              <li>Developed full‑stack applications using Python, Django, HTML, CSS, JS & MySQL</li>
+              <li>Integrated APIs and improved UI responsiveness</li>
+              <li>Worked on debugging, performance optimization & deployment</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl p-4 shadow">
+            <h3 className="text-xl font-semibold">Artificial Intelligence Intern – Internship Studio</h3>
+            <p className="text-sm">Jan 2024 – Feb 2024</p>
+            <ul className="list-disc ml-6 mt-2 space-y-1 text-base">
+              <li>Built AI models using Python, TensorFlow, and Scikit‑learn</li>
+              <li>Performed preprocessing, model training & evaluation</li>
+              <li>Presented insights and documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    ),
+    projects: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">Projects</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="rounded-2xl p-4 shadow">
+            <h3 className="text-xl font-semibold">Stress Detection & Analysis Project</h3>
+            <p className="text-base mt-1">Analyzed community stress levels using survey data, Python & MySQL and delivered actionable insights.</p>
+          </div>
+          <div className="rounded-2xl p-4 shadow">
+            <h3 className="text-xl font-semibold">Hotel Booking Web Application</h3>
+            <p className="text-base mt-1">Developed a responsive hotel booking platform using HTML, CSS, JavaScript & MySQL with database connectivity.</p>
+          </div>
+        </div>
+      </div>
+    ),
+    education: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">Education</h2>
+        <ul className="space-y-3 text-base">
+          <li className="rounded-2xl p-4 shadow">B.Tech CSE – NBKRIST | 2026 | CGPA: 7.7</li>
+          <li className="rounded-2xl p-4 shadow">Intermediate – GJC Dagadarthi | 2022</li>
+          <li className="rounded-2xl p-4 shadow">SSC – ZPPHS | 2020</li>
+        </ul>
+      </div>
+    ),
+    contact: (
+      <div className="space-y-4">
+        <h2 className="text-2xl font-bold">Contact</h2>
+        <p className="text-base">Email: cheekatiasmitha@gmail.com</p>
+        <p className="text-base">Phone: +91 9676750382</p>
+        <p className="text-base">GitHub: github.com/Asmitha25</p>
+        <p className="text-base">LinkedIn: linkedin.com/in/Asmitha-Cheekati</p>
+      </div>
+    )
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
+      <header className="text-center space-y-3 mb-6">
+        <h1 className="text-4xl font-bold">Asmitha Cheekati</h1>
+        <p className="text-lg">Data Analyst | AI Enthusiast | Full Stack Developer</p>
+      </header>
+
+      <div className="flex gap-3 flex-wrap justify-center mb-6">
+        {Object.keys(sections).map((key) => (
+          <button
+            key={key}
+            onClick={() => setActiveSection(key)}
+            className={`px-4 py-2 rounded-2xl shadow text-base ${
+              activeSection === key ? "bg-black text-white" : "bg-white"
+            }`}
+          >
+            {key.charAt(0).toUpperCase() + key.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      <main className="bg-white rounded-3xl shadow-xl p-6 w-full max-w-4xl">
+        {sections[activeSection]}
+      </main>
+
+      <footer className="mt-6 text-sm">© {new Date().getFullYear()} Asmitha Cheekati</footer>
+    </div>
+  );
+}
